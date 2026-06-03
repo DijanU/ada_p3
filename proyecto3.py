@@ -27,6 +27,37 @@ def run_mtf(initial_list, sequence, verbose=True):
     return total_cost
 
 
+def run_imtf(initial_list, sequence, verbose=True):
+    """
+    Improved Move-to-Front (Mohanty & Tripathy): accede al elemento en posicion i
+    y lo mueve al frente SOLO SI aparece en los proximos i-1 elementos
+    de la secuencia. En caso contrario, no se mueve.
+    Retorna el costo total acumulado.
+    """
+    lst = list(initial_list)
+    total_cost = 0
+    seq = list(sequence)
+    for t, req in enumerate(seq):
+        prev = list(lst)
+        idx = lst.index(req)
+        pos = idx + 1                      # posicion 1-indexada
+        cost = pos
+        total_cost += cost
+        lookahead = seq[t + 1 : t + pos]   # proximos pos-1 elementos
+        if req in lookahead:
+            lst.pop(idx)
+            lst.insert(0, req)
+            action = "MUEVE"
+        else:
+            action = "no mueve"
+        if verbose:
+            print(f"  {prev}  sol={req}  pos={pos}  costo={cost}"
+                  f"  look-ahead({pos-1})={lookahead}  {action}  ->  {list(lst)}")
+    if verbose:
+        print(f"\n  >>> Costo total: {total_cost}")
+    return total_cost
+
+
 def section(title):
     bar = "=" * 80
     print(f"\n{bar}")
@@ -94,6 +125,43 @@ def main():
     print(f"  Por que : El primer acceso cuesta la posicion del elemento.")
     print(f"            MTF lo mueve al frente; los 19 accesos restantes cuestan 1.")
     print(f"            Formula general para n repeticiones: total = pos + (n-1)")
+
+    # Actividad 6: IMTF
+    section("Actividad 6: IMTF  --  Secuencia A (demostracion)")
+    print(f"  Lista inicial : {initial}")
+    print(f"  Secuencia     : {seq_a}\n")
+    cost_imtf_a = run_imtf(initial, seq_a)
+
+    section("Actividad 6: IMTF  --  Secuencia B")
+    print(f"  Lista inicial : {initial}")
+    print(f"  Secuencia     : {seq_b}\n")
+    cost_imtf_b = run_imtf(initial, seq_b)
+
+    section("Actividad 6: IMTF  --  Mejor caso de MTF  ([0] x 20)")
+    print(f"  Lista inicial : {initial}")
+    print(f"  Secuencia     : {best_seq}\n")
+    cost_imtf_best = run_imtf(initial, best_seq)
+
+    section("Actividad 6: IMTF  --  Peor caso de MTF  ([4,3,2,1,0] x 4)")
+    print(f"  Lista inicial : {initial}")
+    print(f"  Secuencia     : {worst_seq}\n")
+    cost_imtf_worst = run_imtf(initial, worst_seq)
+
+    # Resumen comparativo
+    section("Resumen Final: MTF vs IMTF")
+    print(f"  {'Secuencia':<42}  {'MTF':>6}  {'IMTF':>6}  {'Ahorro':>8}")
+    print(f"  {'-' * 68}")
+    rows = [
+        ("Secuencia A  ([0,1,2,3,4] x 4)",        cost_mtf_a,   cost_imtf_a),
+        ("Secuencia B  ([4,3,2,1,0,1,2,3,4,...])", cost_mtf_b,   cost_imtf_b),
+        ("Mejor caso MTF  ([0] x 20)",              cost_best,    cost_imtf_best),
+        ("Peor caso MTF   ([4,3,2,1,0] x 4)",       cost_worst,   cost_imtf_worst),
+    ]
+    for label, mtf_c, imtf_c in rows:
+        ahorro = mtf_c - imtf_c
+        print(f"  {label:<42}  {mtf_c:>6}  {imtf_c:>6}  {ahorro:>8}")
+    print(f"\n  IMTF evita movimientos innecesarios usando look-ahead,")
+    print(f"  reduciendo el costo en secuencias sin localidad de referencia.")
 
 
 if __name__ == "__main__":
