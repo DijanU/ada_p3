@@ -36,7 +36,20 @@ def section(title):
 
 def main():
     initial = [0, 1, 2, 3, 4]
-    print("Lista base:", initial)
+
+    # Actividad 1: MTF - Secuencia A
+    section("Actividad 1: MTF  --  Secuencia A")
+    seq_a = [0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4]
+    print(f"  Lista inicial : {initial}")
+    print(f"  Secuencia     : {seq_a}\n")
+    cost_mtf_a = run_mtf(initial, seq_a)
+
+    # Actividad 2: MTF - Secuencia B
+    section("Actividad 2: MTF  --  Secuencia B")
+    seq_b = [4, 3, 2, 1, 0, 1, 2, 3, 4, 3, 2, 1, 0, 1, 2, 3, 4]
+    print(f"  Lista inicial : {initial}")
+    print(f"  Secuencia     : {seq_b}\n")
+    cost_mtf_b = run_mtf(initial, seq_b)
 
 
 if __name__ == "__main__":
