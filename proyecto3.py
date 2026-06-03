@@ -51,6 +51,26 @@ def main():
     print(f"  Secuencia     : {seq_b}\n")
     cost_mtf_b = run_mtf(initial, seq_b)
 
+    # Actividad 3: Mejor caso (20 solicitudes)
+    section("Actividad 3: Mejor caso MTF  --  20 solicitudes")
+    # Solicitar siempre el elemento al frente garantiza costo 1 por acceso.
+    best_seq = [0] * 20
+    print(f"  Lista inicial : {initial}")
+    print(f"  Estrategia    : Solicitar siempre el elemento al frente -> costo 1 por acceso")
+    print(f"  Secuencia     : {best_seq}\n")
+    cost_best = run_mtf(initial, best_seq)
+    print(f"\n  Razonamiento  : min costo/acceso = 1  ->  total = 20 x 1 = 20")
+
+    # Actividad 4: Peor caso (20 solicitudes)
+    section("Actividad 4: Peor caso MTF  --  20 solicitudes")
+    # Ciclar [4,3,2,1,0] fuerza que cada acceso cueste 5.
+    worst_seq = [4, 3, 2, 1, 0] * 4
+    print(f"  Lista inicial : {initial}")
+    print(f"  Estrategia    : Ciclar en sentido inverso -> cada acceso cuesta 5")
+    print(f"  Secuencia     : {worst_seq}\n")
+    cost_worst = run_mtf(initial, worst_seq)
+    print(f"\n  Razonamiento  : max costo/acceso = 5  ->  total = 20 x 5 = 100")
+
 
 if __name__ == "__main__":
     main()
