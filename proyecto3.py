@@ -53,7 +53,6 @@ def main():
 
     # Actividad 3: Mejor caso (20 solicitudes)
     section("Actividad 3: Mejor caso MTF  --  20 solicitudes")
-    # Solicitar siempre el elemento al frente garantiza costo 1 por acceso.
     best_seq = [0] * 20
     print(f"  Lista inicial : {initial}")
     print(f"  Estrategia    : Solicitar siempre el elemento al frente -> costo 1 por acceso")
@@ -63,13 +62,38 @@ def main():
 
     # Actividad 4: Peor caso (20 solicitudes)
     section("Actividad 4: Peor caso MTF  --  20 solicitudes")
-    # Ciclar [4,3,2,1,0] fuerza que cada acceso cueste 5.
     worst_seq = [4, 3, 2, 1, 0] * 4
     print(f"  Lista inicial : {initial}")
     print(f"  Estrategia    : Ciclar en sentido inverso -> cada acceso cuesta 5")
     print(f"  Secuencia     : {worst_seq}\n")
     cost_worst = run_mtf(initial, worst_seq)
     print(f"\n  Razonamiento  : max costo/acceso = 5  ->  total = 20 x 5 = 100")
+
+    # Actividad 5: Repeticion de un mismo elemento
+    section("Actividad 5: Elemento '2' repetido 20 veces")
+    seq_rep2 = [2] * 20
+    print(f"  Lista inicial : {initial}")
+    print(f"  Secuencia     : {seq_rep2}\n")
+    cost_rep2 = run_mtf(initial, seq_rep2)
+
+    section("Actividad 5 (cont.): Elemento '3' repetido 20 veces")
+    seq_rep3 = [3] * 20
+    print(f"  Lista inicial : {initial}")
+    print(f"  Secuencia     : {seq_rep3}\n")
+    cost_rep3 = run_mtf(initial, seq_rep3)
+
+    section("Actividad 5 (cont.): Patron para elemento x repetido 20 veces")
+    print(f"  {'Elem':>6}  {'Pos inicial':>12}  {'1er acceso':>11}  "
+          f"{'Siguientes 19':>14}  {'Total':>8}")
+    print(f"  {'-' * 57}")
+    for elem in range(5):
+        pos = elem + 1
+        total_e = pos + 19
+        print(f"  {elem:>6}  {pos:>12}  {pos:>11}  {'19 x 1 = 19':>14}  {total_e:>8}")
+    print(f"\n  Patron  : total = posicion_inicial + 19")
+    print(f"  Por que : El primer acceso cuesta la posicion del elemento.")
+    print(f"            MTF lo mueve al frente; los 19 accesos restantes cuestan 1.")
+    print(f"            Formula general para n repeticiones: total = pos + (n-1)")
 
 
 if __name__ == "__main__":
